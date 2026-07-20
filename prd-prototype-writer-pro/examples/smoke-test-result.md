@@ -1,4 +1,4 @@
-# Smoke Test · prd-writer-pro v0.1.0
+# Smoke Test · prd-prototype-writer-pro v0.1.0
 
 日期：2026-07-17
 

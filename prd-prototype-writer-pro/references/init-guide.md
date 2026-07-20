@@ -6,7 +6,7 @@
 
 ## 1. 何时触发
 
-- `@prd-writer-pro` 且不存在 `profiles/active`
+- `@prd-prototype-writer-pro` 且不存在 `profiles/active`
 - 用户说：初始化 / 重新配置 / 快速初始化 / 恢复默认配置
 - 用户说：**补充 PRD 模板** / **补充原型规范**（可对已有配置补跑第 3、4 轮）
 

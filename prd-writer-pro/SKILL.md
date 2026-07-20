@@ -7,8 +7,6 @@ description: 通用产品需求（PRD）与 HTML 原型撰写 skill：首次须�
 
 通用 Hub：**先检测 profile，再按需加载**。配置仅存本 skill 目录 `profiles/`，不写用户项目仓（除非用户明确要求）。
 
-与智慧社区专用 skill `prd-writer` **互不修改、相互独立**。
-
 ---
 
 ## 门禁：Profile

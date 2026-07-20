@@ -1,14 +1,17 @@
-# PRD Writer Pro
+# PRD Prototype Writer Pro
+
+> **说明：** 多数 Skill 平台默认展示根目录 `SKILL.md`。本仓库已将**面向使用者的完整介绍**写入 `SKILL.md`；本文与之保持同步，便于在 GitHub 等默认打开 README 的场景阅读。  
+> **Agent 执行逻辑**在 [`references/agent-runtime.md`](references/agent-runtime.md)，与用户说明分离，避免改介绍时误改运行规则。
 
 面向产品经理的 Agent Skill（技能包）：在同一套工作流中，完成**可评审的产品需求文档（PRD）**与**可交互的 HTML 原型**，并按配置输出研发移交所需材料。
 
-配置保存在本 Skill 目录的 Profile（配置档案）中，默认不写入业务代码仓库。当前版本见 [CHANGELOG.md](CHANGELOG.md)（`v0.1.3`）。
+配置保存在本 Skill 目录的 Profile（配置档案）中，默认不写入业务代码仓库。当前版本见 [CHANGELOG.md](CHANGELOG.md)（`v0.1.4`）。
 
 ---
 
 ## 定位
 
-AI写产品交付物的常见问题有两个：文档口径不一致，以及交互无法被研发/测试直接对照。本 Skill 将二者作为**同等优先级交付物**：
+AI 写产品交付物的常见问题有两个：文档口径不一致，以及交互无法被研发/测试直接对照。本 Skill 将二者作为**同等优先级交付物**：
 
 | 交付维度 | 目标 |
 |----------|------|
@@ -29,7 +32,7 @@ AI写产品交付物的常见问题有两个：文档口径不一致，以及交
 | **定稿级结构** | 背景与目标、本期范围、业务流程图（Mermaid）、功能点一览、分模块说明、字段与枚举、数据与接口约定、验收标准、修订记录 |
 | **范围管控** | 严格管理每个版本的修改范围，每个版本的交付物之间不会冲突 |
 | **可验收表达** | 多步骤交互以有序列表呈现；验收标准按 AC 条目编写，可引用章节号 |
-| **流程与契约对齐** | 可基于研发的概要设计、契约文档进行设计，保证PRD的研发可读性，也便于研发直接使用AI基于PRD进行后续开发工作 |
+| **流程与契约对齐** | 可基于研发的概要设计、契约文档进行设计，保证 PRD 的研发可读性，也便于研发直接使用 AI 基于 PRD 进行后续开发工作 |
 
 ### 二、交互原型（HTML Prototype）
 
@@ -54,7 +57,6 @@ AI写产品交付物的常见问题有两个：文档口径不一致，以及交
 | **接口契约** | 路径、入参出参、枚举；与线上接口文档对齐 |
 | **研发移交映射** | 原型页面 → 客户端路径 / 后台路由等实现落点 |
 | **原型工程** | `prototype/` 下可运行的 HTML Demo |
-
 
 ### 四、行业知识导入
 
@@ -97,15 +99,15 @@ AI写产品交付物的常见问题有两个：文档口径不一致，以及交
 
 ### 1. 安装
 
-将本目录置于 Agent 可加载的 Skills 路径，确保识别 `prd-writer-pro`。
-一般来说可以用以下几个方法来安装：
-1.直接将文件夹拖动到对话中，让AI直接帮你安装
-2.在AI IDE设置中手动添加skill
+将本目录置于 Agent 可加载的 Skills 路径，确保识别 `prd-prototype-writer-pro`。常见方式：
+
+1. 将文件夹拖入对话，让 AI 协助安装  
+2. 在 AI IDE 设置中手动添加 Skill  
 
 ### 2. 初始化配置（首次必做）
 
 ```text
-@prd-writer-pro 帮我初始化配置
+@prd-prototype-writer-pro 帮我初始化配置
 ```
 
 若尚无 `profiles/active`，Agent **仅执行初始化，不编写业务 PRD / 原型**，以避免套用错误模板。
@@ -130,7 +132,7 @@ AI写产品交付物的常见问题有两个：文档口径不一致，以及交
 ### 3. 日常产出
 
 ```text
-@prd-writer-pro 编写「订单退款」PRD，并按当前配置输出移动端与后台原型（示例）
+@prd-prototype-writer-pro 编写「订单退款」PRD，并按当前配置输出移动端与后台原型
 ```
 
 Agent 将依据当前激活配置：加载已导入的专业名称与行业流程（底层参考）→ 按模板撰写 PRD →（若开启）生成原型工程 → 按 handoff 开关补齐移交材料 → **自我迭代自检**（新术语/流程/纠正是否需沉淀）。
@@ -244,17 +246,22 @@ Agent 将依据当前激活配置：加载已导入的专业名称与行业流�
 ## 目录结构
 
 ```
-prd-writer-pro/
-├── SKILL.md              # Agent 入口与 Profile 门禁
-├── README.md
+prd-prototype-writer-pro/
+├── SKILL.md                 # 平台默认展示：用户说明 + Agent 执行入口提示
+├── README.md                # 与 SKILL.md 用户说明同步（便于 GitHub 阅读）
 ├── CHANGELOG.md
-├── references/           # 通用 PRD / 原型方法论
-├── templates/            # 默认模板与兜底配置
-├── profiles/             # 运行期配置（公开发布时通常不含个人配置）
-└── examples/             # 示例索引
+├── references/
+│   ├── agent-runtime.md     # Agent 门禁与工作流（执行逻辑）
+│   ├── init-guide.md
+│   ├── prd-style.md
+│   ├── prototype-style.md
+│   └── iteration.md
+├── templates/
+├── profiles/
+└── examples/
 ```
 
-设计原则：通用规范置于 `references/`，公司与业务差异置于 Profile，避免跨业务线误用模板。
+设计原则：通用规范置于 `references/`，公司与业务差异置于 Profile；**用户可读说明**与 **Agent 执行逻辑**分文件，避免改介绍时误改运行规则。
 
 ---
 

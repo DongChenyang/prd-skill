@@ -1,4 +1,4 @@
-# Skill 自我迭代机制（prd-writer-pro）
+# Skill 自我迭代机制（prd-prototype-writer-pro）
 
 Scope 限定本 skill。术语/流程晋升写入 **当前 active profile** 的 `domain-glossary.md`，不写死行业。
 
