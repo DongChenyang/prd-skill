@@ -1,0 +1,57 @@
+# Global fallbacks for init + runtime. Merge: user > this file > references methodology.
+# 配置名称：中文、一眼能看懂；目录名与 active 均使用该名称。
+
+配置名称: 默认产品配置
+author_default: 产品团队
+status_default: 待审核   # 不在 init 询问；PRD 元信息固定用此兜底
+locale: zh-CN
+
+role:
+  one_liner: 面向研发与测试的产品规格撰写者；输出可验收、可移交的 PRD。
+  # collaborators 不在 init 采集；需要时可事后改 role.md
+
+handoff:
+  prd: true
+  prototype_mobile: true
+  prototype_admin: true
+  api_contract: true
+  handoff_map: true
+
+paths:
+  docs_dir: docs
+  prototype_dir: prototype
+  prototype_entry: prototype/index.html
+
+layout:
+  versioning: flat_module
+
+viewport:
+  mobile: "390x780"
+  admin: "1440x900"
+
+prd:
+  meta_columns:
+    - 文档版本
+    - 最后更新
+    - 作者
+    - 状态
+    - 关联文档
+    - 交互原型
+  chapter_order:
+    - 元信息
+    - 背景与目标
+    - 范围说明
+    - 整体方案流程图
+    - 页面与交互说明（功能点一览）
+    - 分模块功能说明
+    - 数据与接口约定
+    - 验收标准
+    - 修订记录
+
+glossary:
+  seed_domains: []
+
+conflict_priority:
+  - Swagger或线上契约
+  - 接口专项PRD
+  - 业务PRD

@@ -1,0 +1,21 @@
+id: default
+display_name: 默认产品配置
+author_default: 产品团队
+status_default: 待审核
+locale: zh-CN
+handoff:
+  prd: true
+  prototype_mobile: true
+  prototype_admin: true
+  api_contract: true
+  handoff_map: true
+paths:
+  docs_dir: docs
+  prototype_dir: prototype
+  prototype_entry: prototype/index.html
+layout:
+  versioning: flat_module
+viewport:
+  mobile: "390x780"
+  admin: "1440x900"
+_applied_defaults: [author_default, handoff, paths, layout, viewport, display_name]
