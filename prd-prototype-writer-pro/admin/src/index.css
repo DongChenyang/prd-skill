@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-slate-50 text-slate-900 antialiased;
+}
+
+.prose-preview h1 { @apply text-2xl font-bold mt-4 mb-2; }
+.prose-preview h2 { @apply text-xl font-semibold mt-3 mb-2; }
+.prose-preview h3 { @apply text-lg font-medium mt-2 mb-1; }
+.prose-preview table { @apply w-full border-collapse my-2 text-sm; }
+.prose-preview th, .prose-preview td { @apply border border-slate-200 px-2 py-1; }
+.prose-preview th { @apply bg-slate-100; }
+.prose-preview code { @apply bg-slate-100 px-1 rounded text-sm; }
+.prose-preview pre { @apply bg-slate-900 text-slate-100 p-3 rounded overflow-x-auto my-2; }
+.prose-preview ul, .prose-preview ol { @apply ml-4 my-2; }
+.prose-preview ol { @apply list-decimal; }
+.prose-preview ul { @apply list-disc; }
+
+.suggestion-keep { @apply bg-green-50 border-l-2 border-green-400; }
+.suggestion-remove { @apply bg-red-50 border-l-2 border-red-400; }
